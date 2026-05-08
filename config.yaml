@@ -1,0 +1,68 @@
+# Centralized configuration for RL Project P1
+# Edit these values to change experiment parameters without touching code.
+
+# ---------------------------------------------------------------------------
+# Environment settings
+# ---------------------------------------------------------------------------
+environment:
+  # Hidden click-through rates for each arm (Bernoulli probabilities)
+  probs: [0.1, 0.15, 0.25, 0.35, 0.45]
+
+# ---------------------------------------------------------------------------
+# Experiment settings
+# ---------------------------------------------------------------------------
+experiment:
+  # Number of time steps per run
+  n_rounds: 1000
+  # Number of independent random seeds for statistical robustness
+  n_seeds: 30
+  # Directory for results
+  output_dir: "results"
+  # Whether to log action selections per step
+  track_actions: true
+
+# ---------------------------------------------------------------------------
+# Agent settings
+# ---------------------------------------------------------------------------
+agents:
+  random:
+    enabled: true
+  epsilon_greedy:
+    enabled: true
+    epsilon: 0.1
+    # Optional multiplicative decay (null = no decay)
+    decay: null
+  ucb:
+    enabled: true
+    c: 1.5
+
+# ---------------------------------------------------------------------------
+# Hyperparameter sweep settings (used by run_hyperparam_sweep.py)
+# ---------------------------------------------------------------------------
+hyperparam_sweep:
+  epsilon_values: [0.0, 0.05, 0.1, 0.2, 0.3, 0.5]
+  ucb_c_values: [0.5, 1.0, 1.5, 2.0, 3.0, 5.0]
+
+# ---------------------------------------------------------------------------
+# Non-stationary experiment settings (used by run_nonstationary.py)
+# ---------------------------------------------------------------------------
+nonstationary:
+  # Initial probabilities
+  initial_probs: [0.1, 0.45]
+  # Step at which probabilities shift
+  shift_step: 500
+  # New probabilities after shift
+  new_probs: [0.45, 0.1]
+  n_rounds: 1000
+  n_seeds: 30
+
+# ---------------------------------------------------------------------------
+# Plotting settings
+# ---------------------------------------------------------------------------
+plotting:
+  # DPI for saved figures
+  dpi: 300
+  # Rolling window size for smoothing action-frequency curves
+  action_freq_window: 50
+  # Rolling window size for smoothing per-step reward (CTR) curves
+  ctr_window: 50
